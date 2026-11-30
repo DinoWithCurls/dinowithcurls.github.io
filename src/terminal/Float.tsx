@@ -116,13 +116,13 @@ function FloatBody({ id }: { id: string }) {
         ))}
       </ul>
       <Stack items={p.stack} />
-      {p.link && (
-        <L>
-          <a className="t-link" href={p.link.href} target="_blank" rel="noreferrer">
-            {p.link.label} ↗
+      {p.links?.map((l) => (
+        <L key={l.href}>
+          <a className="t-link" href={l.href} target="_blank" rel="noreferrer">
+            {l.label} ↗
           </a>
         </L>
-      )}
+      ))}
     </>
   )
 }

@@ -49,7 +49,7 @@ export const built: { key: string; where: string; short: string; long: string; o
     key: 'workouter',
     where: 'side project',
     short: 'an LLM agent that plans gym workouts',
-    long: 'A Go backend where an LLM agent plans each gym day, and a validator rejects any plan that breaks training or injury rules before it is saved.',
+    long: 'A Go backend where an LLM agent plans each gym day, and a validator rejects plans with unavailable weights, oversized jumps or exercises blocked by an injury before they are saved.',
     open: 'project:Workouter',
   },
 ]
@@ -204,7 +204,7 @@ export type AgentRun = {
   budget: number
   turns: { prompt: number; reserved: number; total: number; call: string }[]
   /** what the validator sent back after the first attempt */
-  warning: string
+  refusal: string
   /** the accepted day: exercise, sets, reps, kg */
   plan: [string, number, string, number][]
 }
@@ -215,7 +215,7 @@ type Project = {
   period: string
   blurb: string
   points: string[]
-  link?: { label: string; href: string }
+  links?: { label: string; href: string }[]
   /** A real agent run, replayed in the project's window (see WorkouterDemo). */
   run?: AgentRun
   /** One line under the project's name in its window: what it does, for someone who won't click. */
@@ -226,7 +226,7 @@ export const projects: Project[] = [
   {
     name: 'Workouter',
     short:
-      'Plans gym workouts with an LLM agent: a Go backend picks each day’s exercises, sets and weights, and rejects any plan that breaks training or injury rules.',
+      'Plans gym workouts with an LLM agent: a Go backend picks each day’s exercises, sets and weights, and rejects plans with unavailable weights, oversized jumps or exercises blocked by an injury.',
     stack: ['React Native', 'Expo', 'TypeScript', 'Go', 'PostgreSQL', 'Docker', 'GitHub Actions', 'Groq'],
     period: 'Jul 2026 – Present',
     blurb:
@@ -234,36 +234,41 @@ export const projects: Project[] = [
     points: [
       'Offline Android app (Expo) that shows the week’s plan, logs a set in one tap, and syncs to the server.',
       'Go and Postgres backend where an LLM agent plans each gym day from past training, and a rule checker sends back any plan with weights the gym doesn’t have, oversized jumps, or moves an injury rules out.',
-      'A typical day takes one model call of about 5.5k tokens, inside Groq’s 8k limit.',
-      'An eval that measures how consistent the plans are from run to run, and how closely they match weeks actually trained.',
+      'Every request is counted before it’s sent, to stay inside Groq’s 8k-token limit.',
+      'An eval that regenerates past weeks and compares them with the actual plans, the workout logs and a rule-based baseline, plus 40 synthetic scenarios.',
+      'CI tests install, upgrade and rollback on a clean VM, then deploys the API on merge.',
     ],
-    // Day 1 of a real agent run (workouter-api/runs/20260929-131627-agent-w5-d1-2-3-4-5-6.json):
-    // token counts are Groq's own, the calls and the plan are what the agent submitted.
+    links: [
+      { label: 'workouter-api', href: 'https://github.com/DinoWithCurls/workouter-api' },
+      { label: 'workouter', href: 'https://github.com/DinoWithCurls/workouter' },
+    ],
+    // One day of a real agent run: token counts are Groq's own, the plan is what the agent
+    // submitted, the calls are shortened, and the refusal is the first of the two it was sent.
     run: {
-      title: 'real run · week 5 · day 1 · push',
+      title: 'real run · push day',
       model: 'gpt-oss-120b',
       budget: 8000,
       turns: [
         {
-          prompt: 4566,
+          prompt: 4171,
           reserved: 2500,
-          total: 5589,
-          call: 'dumbbell_bench_press, barbell_overhead_press, incline_chest_press, …',
+          total: 5088,
+          call: 'seated_chest_press 8-10, incline_chest_press 8-10, …',
         },
         {
-          prompt: 4824,
+          prompt: 4470,
           reserved: 2500,
-          total: 5136,
-          call: 'seated_chest_press, dumbbell_bench_press, barbell_overhead_press, …',
+          total: 4749,
+          call: 'seated_chest_press 12-15, incline_chest_press 12-15, …',
         },
       ],
-      warning: 'seated_chest_press has opened every push day for 2 weeks; open the day with it',
+      refusal: 'seated_chest_press asks for at most 10 reps at 25kg, fewer than the 12 done on every set last time',
       plan: [
-        ['seated chest press', 3, '10-12', 20],
-        ['dumbbell bench press', 3, '12-15', 2.5],
-        ['barbell overhead press', 3, '8-10', 5],
+        ['seated chest press', 3, '12-15', 25],
+        ['incline chest press', 3, '12-15', 10],
+        ['triceps pushdown', 3, '10-12', 30],
+        ['rear delt fly', 3, '12-15', 20],
         ['lateral raise', 3, '12-15', 5],
-        ['front raise', 3, '12-15', 2.5],
       ],
     },
   },
@@ -278,7 +283,7 @@ export const projects: Project[] = [
       'Live WPM, accuracy and error tracking, with match history and a rematch flow.',
       'Passages fetched server-side from the Wikipedia REST API with a local fallback; client on Vercel, WebSocket server on Render.',
     ],
-    link: { label: 'type-duel-lovat.vercel.app', href: 'https://type-duel-lovat.vercel.app/' },
+    links: [{ label: 'type-duel-lovat.vercel.app', href: 'https://type-duel-lovat.vercel.app/' }],
   },
   {
     name: 'Rore',

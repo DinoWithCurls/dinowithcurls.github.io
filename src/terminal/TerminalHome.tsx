@@ -305,7 +305,7 @@ export default function TerminalHome() {
             <ProjectHead name={workouter.name} />
             {workouter.run && (
               <Cmd
-                cmd="workouter plan --week 5 --day 1"
+                cmd="workouter plan --day push"
                 delay={after(3) + 0.3}
                 onDone={() => setDemos((d) => ({ ...d, wo: true }))}
               >
