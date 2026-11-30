@@ -161,11 +161,10 @@ boot text, so squeezing it never hides that text.
 
 ### The project demos (`components/`)
 
-- **Workouter** replays one real run of the planning agent, week 5 day 1 (the data is in
-  `content.ts`).
+- **Workouter** replays one real run of the planning agent (the data is in `content.ts`).
   - A budget meter fills for each request: Groq's 8k-token gate on prompt plus reserved output.
   - A spinner waits on the model, and the `submit_day` tool call streams in.
-  - The validator sends back a warning, the second attempt is accepted, and the planned day
+  - The validator refuses the first attempt, the second attempt is accepted, and the planned day
     prints as a table.
   - It all scrolls through a fixed-height viewport, like a terminal, so the window never grows.
 - **TypeDuel** shows a demo of a two-player race in a WebSocket room: a lane and live WPM for

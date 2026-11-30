@@ -17,7 +17,7 @@ const k = (n: number) => `${(n / 1000).toFixed(1)}k`
 
 function table(run: AgentRun): Line[] {
   return [
-    { kind: 'head', text: '', cells: ['push · day 1', 'sets', 'reps', 'kg'] },
+    { kind: 'head', text: '', cells: ['push day', 'sets', 'reps', 'kg'] },
     ...run.plan.map(([name, sets, reps, kg]) => ({
       kind: 'row' as const,
       text: '',
@@ -30,7 +30,7 @@ function finished(run: AgentRun): Line[] {
   const [a, b] = run.turns
   return [
     { kind: 'call', text: `→ submit_day(${a.call}) · ${k(a.total)} used` },
-    { kind: 'warn', text: `! ${run.warning}` },
+    { kind: 'warn', text: `! ${run.refusal}` },
     { kind: 'call', text: `→ submit_day(${b.call}) · ${k(b.total)} used` },
     { kind: 'ok', text: `✓ accepted in ${run.turns.length} turns · day saved` },
     ...table(run),
@@ -89,10 +89,10 @@ export function WorkouterDemo({ run, start }: { run: AgentRun; start: boolean })
         await sleep(500)
         const [a, b] = run.turns
         await fill(0)
-        await think(`${run.model} · planning day 1`, 1400)
+        await think(`${run.model} · planning push day`, 1400)
         await stream(`→ submit_day(${a.call})`, ` · ${k(a.total)} used`)
         await sleep(450)
-        push({ kind: 'warn', text: `! ${run.warning}` })
+        push({ kind: 'warn', text: `! ${run.refusal}` })
         await sleep(1100)
         await fill(1)
         await think(`${run.model} · revising`, 900)
