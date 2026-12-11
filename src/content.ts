@@ -52,6 +52,13 @@ export const built: { key: string; where: string; short: string; long: string; o
     long: 'A Go backend where an LLM agent plans each gym day, and a validator rejects plans with unavailable weights, oversized jumps or exercises blocked by an injury before they are saved.',
     open: 'project:Workouter',
   },
+  {
+    key: 'oss',
+    where: 'open source',
+    short: 'a merged fix in IBM’s Carbon design system',
+    long: 'Fixed nested layers losing the level set on them in Carbon’s web components, with regression tests; merged after review. A second fix, in the Puck page editor, is in review.',
+    open: 'project:Open source',
+  },
 ]
 
 /** The skills, grouped the way a fastfetch readout would list them. Labels match stack names. */
@@ -271,6 +278,21 @@ export const projects: Project[] = [
         ['lateral raise', 3, '12-15', 5],
       ],
     },
+  },
+  {
+    name: 'Open source',
+    short: 'Bug fixes with tests in Carbon (IBM’s design system, merged) and Puck (in review).',
+    stack: ['TypeScript', 'Lit', 'React', 'Jest'],
+    period: 'Dec 2026',
+    blurb: 'Fixes for open issues in two public projects, each with regression tests and a reviewed pull request.',
+    points: [
+      'Carbon Design System (IBM): nested cds-layer web components overwrote a level set on them, and layers added later never got one. A layer now takes its parent’s level + 1 when it connects, and a parent updates only its nearest layers without their own level. 6 tests, 5 failing on the old code. Merged after review.',
+      'Puck (page editor): saved pages did not pick up a component’s default props added later, so the canvas showed a default the editor and saved data lacked. Defaults now fill missing props when data loads, slots included, keeping null and saved values. 8 tests; in review.',
+    ],
+    links: [
+      { label: 'carbon#24375', href: 'https://github.com/carbon-design-system/carbon/pull/24375' },
+      { label: 'puck#1956', href: 'https://github.com/puckeditor/puck/pull/1956' },
+    ],
   },
   {
     name: 'TypeDuel',
