@@ -12,6 +12,7 @@ export const BOOT_ORDER = [
   'project:Workouter',
   'project:TypeDuel',
   'project:Rore',
+  'project:Open source',
   'contact',
 ]
 /** Each window's title: on its border, and in the bar while it has focus. */
@@ -22,6 +23,7 @@ export const TITLES: Record<string, string> = {
   'project:Workouter': '~/projects/workouter',
   'project:TypeDuel': '~/projects/typeduel',
   'project:Rore': '~/projects/rore',
+  'project:Open source': '~/projects/opensource',
   contact: '~/contact',
 }
 export const COLS = 240
@@ -31,12 +33,12 @@ export const MIN_PX = 340
 export const DEFAULT_ROWS = [
   ['about', 'fastfetch'],
   ['work', 'project:Workouter', 'project:TypeDuel'],
-  ['project:Rore', 'contact'],
+  ['project:Rore', 'project:Open source', 'contact'],
 ]
 export const DEFAULT_SPANS = [
   [140, 100],
   [80, 80, 80],
-  [120, 120],
+  [80, 80, 80],
 ]
 export const WIDE = '(min-width: 1001px) and (min-height: 641px)'
 

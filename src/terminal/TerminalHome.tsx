@@ -196,7 +196,7 @@ export default function TerminalHome() {
     return () => window.removeEventListener('keydown', onKey)
   }, [openId, swap, wide, rows, spans])
 
-  const [workouter, typeduel, rore] = projects
+  const [workouter, oss, typeduel, rore] = projects
   const win = { active, onActive: setActive }
 
   return (
@@ -350,8 +350,28 @@ export default function TerminalHome() {
             </motion.div>
           </Win>
 
+          <Win
+            id={`project:${oss.name}`}
+            {...tile(`project:${oss.name}`)}
+            title={TITLES['project:Open source']}
+
+            {...win}
+            onOpen={() => open(`project:${oss.name}`)}
+          >
+            <ProjectHead name={oss.name} />
+            <motion.div variants={printHead}>
+              {oss.links?.map((l) => (
+                <L key={l.href}>
+                  <a className="t-link" href={l.href} target="_blank" rel="noreferrer">
+                    {l.label} ↗
+                  </a>
+                </L>
+              ))}
+            </motion.div>
+          </Win>
+
           <Win id="contact" {...tile('contact')} title={TITLES['contact']} {...win}>
-            <Cmd cmd="cat contact" delay={after(6)}>
+            <Cmd cmd="cat contact" delay={after(7)}>
               <L>Open to full-stack or frontend roles. Email is fastest.</L>
               <L className="t-contact">
                 <a className="t-btn" href={`mailto:${profile.email}`}>
